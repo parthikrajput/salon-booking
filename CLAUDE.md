@@ -2,20 +2,24 @@
 
 ## What This Is
 
-This workspace is an empty starting point for a product. The product overview must be updated before implementation-specific work begins.
+A salon website with appointment booking, WhatsApp reminders and an admin panel. No app code yet.
 
 ## Stack
 
-- Stack not yet established; no dependency or build manifest exists.
+- npm workspaces. `FE/`: Next.js. `BE/`: Node.js with Express. Database: Supabase. All TypeScript.
 
 ## Folder Map
 
+- `FE/` - customer website and admin panel.
+- `BE/` - API, booking rules and reminders.
+- `PROJECT.md` - project plan and progress tracker.
 - `.claude/` - SDD rules and reusable slash commands.
 - `specs/` - Approved development specifications and workflow documents.
 
 ## Rules
 
 - Read `.claude/rules/` before making changes and follow `specs/WORKFLOW.md`.
+- Update `PROJECT.md` in the same change whenever a feature is added, implemented or modified.
 - Read only the specific spec relevant to the task, as identified in `specs/INDEX.md`.
 
 ## Session Startup

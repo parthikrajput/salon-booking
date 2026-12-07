@@ -101,6 +101,7 @@ All new:
 ## API Changes
 - `GET /api/slots` - free start times for a date, services and staff choice.
 - `POST /api/bookings` - create a booking; fails if the slot was just taken.
+- `GET /api/bookings/[token]` - view a booking from the private link.
 - `POST /api/bookings/[token]/cancel` - cancel from the private link.
 - `GET /api/site` - services, staff, offers, gallery, content and timings for the website.
 - `/api/admin/...` - manage bookings, services, staff, offers, content, timings, blocked numbers and uploads; requires an admin session.

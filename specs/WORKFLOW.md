@@ -54,5 +54,6 @@ If even one item is false, use the FULL LANE. When unsure, use the FULL LANE.
 - Run a security check on changed files before marking done.
 - Set spec status to Implemented and fill Implementation Notes briefly.
 - Update `specs/INDEX.md`, keeping each description to one line.
+- Update `PROJECT.md` (status, checklist, change log). This applies to both lanes and does not count toward the fast lane file limit.
 - Update rules or CLAUDE.md only for genuine cross-cutting changes.
 - Report one short paragraph of what changed.
