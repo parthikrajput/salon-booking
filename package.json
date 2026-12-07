@@ -1,0 +1,5 @@
+{
+  "name": "salon-booking",
+  "private": true,
+  "workspaces": ["FE", "BE"]
+}
