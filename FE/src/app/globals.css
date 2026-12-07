@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #141210;
+  --color-ivory: #f7f2e8;
+  --color-surface: #fffdf8;
+  --color-ink-soft: #575046;
+  --color-brass: #c3a05a;
+  --color-brass-deep: #76581f;
+  --color-barber: #8c1c24;
+  --color-line: #d9ccb0;
+  --color-line-strong: #8a7d62;
+  --color-admin-bg: #f6f5f2;
+
+  --color-success: #1e6b43;
+  --color-success-soft: #e6f2ea;
+  --color-warning: #8a5300;
+  --color-warning-soft: #fbf0da;
+  --color-danger: #8c1c24;
+  --color-danger-soft: #f9e9ea;
+  --color-info: #1f5a85;
+  --color-info-soft: #e5eff7;
+
+  --radius-control: 0.375rem;
+  --radius-card: 0.625rem;
+  --shadow-card: 0 1px 3px rgb(20 18 16 / 0.08);
+  --shadow-overlay: 0 12px 32px rgb(20 18 16 / 0.24);
+  --text-title: 2rem;
+  --text-title--line-height: 1.25;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-sans-gu), sans-serif;
+  --font-serif: var(--font-playfair), var(--font-serif-gu), serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    line-height: 1.25;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brass-deep);
+    outline-offset: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-brass);
+  }
+}
+
+/* A utility, so the button variants below can @apply it. */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-6 text-sm font-semibold tracking-wide transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@layer components {
+  :lang(gu) {
+    line-height: 1.7;
+    letter-spacing: normal;
+  }
+
+  .btn-primary {
+    @apply btn bg-brass text-charcoal hover:bg-brass/85;
+  }
+  .btn-dark {
+    @apply btn bg-charcoal text-ivory hover:bg-charcoal/85;
+  }
+  .btn-secondary {
+    @apply btn border border-line-strong bg-transparent text-charcoal hover:bg-charcoal/5;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-danger/90;
+  }
+  .btn-text {
+    @apply btn px-2 text-brass-deep underline underline-offset-4 hover:bg-charcoal/5;
+  }
+  [class*="btn-"][aria-busy="true"]::before {
+    content: "";
+    @apply size-4 animate-spin rounded-full border-2 border-current border-r-transparent;
+  }
+
+  .field {
+    @apply min-h-11 w-full rounded-control border border-line-strong bg-surface px-3 text-base;
+  }
+  textarea.field {
+    @apply min-h-24 py-2;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-danger;
+  }
+
+  .card {
+    @apply rounded-card border border-line bg-surface p-6 shadow-card;
+  }
+  .card-clickable {
+    @apply w-full cursor-pointer rounded-card border border-line bg-surface p-6 text-left shadow-card transition-colors hover:border-line-strong;
+  }
+  .card-clickable[aria-pressed="true"] {
+    @apply border-brass-deep ring-1 ring-brass-deep;
+  }
+
+  /* Checkbox, radio and switch rows: the whole label is clickable. */
+  .choice {
+    @apply flex min-h-11 cursor-pointer items-center gap-3;
+  }
+  .choice input {
+    @apply size-5 shrink-0 accent-charcoal;
+  }
+  .choice input[role="switch"] {
+    @apply relative h-6 w-11 appearance-none rounded-full bg-line-strong transition-colors checked:bg-success;
+  }
+  .choice input[role="switch"]::after {
+    content: "";
+    @apply absolute top-0.5 left-0.5 size-5 rounded-full bg-white transition-transform;
+  }
+  .choice input[role="switch"]:checked::after {
+    @apply translate-x-5;
+  }
+
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+
+  /* Admin: neutral, sans-serif, white cards. */
+  .ds-admin {
+    @apply bg-admin-bg;
+  }
+  .ds-admin :is(h1, h2, h3) {
+    font-family: var(--font-sans);
+    font-weight: 600;
+  }
+  .ds-admin :is(.card, .field, dialog) {
+    @apply bg-white;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

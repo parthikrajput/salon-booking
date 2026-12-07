@@ -2,11 +2,17 @@
 
 ## What This Is
 
-A salon website with appointment booking, WhatsApp reminders and an admin panel. No app code yet.
+A salon website with appointment booking, WhatsApp reminders and an admin panel. Phase 1 is built; see `PROJECT.md` for progress.
 
 ## Stack
 
 - npm workspaces. `FE/`: Next.js. `BE/`: Node.js with Express. Database: Supabase. All TypeScript.
+
+## Commands
+
+- `npm run dev:be`, `npm run dev:fe` - run each app.
+- `npm test`, `npm run typecheck`, `npm run build` - run for both.
+- `npm run db:generate -w BE` - create a migration after editing the schema.
 
 ## Folder Map
 
